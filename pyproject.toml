@@ -1,0 +1,17 @@
+[project]
+name = "clashmedic"
+version = "0.2.0"
+description = "Local node DNS diagnostics and safe repair tool for Clash / Mihomo on Windows"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12,<3.14"
+dependencies = ["ruamel.yaml>=0.18,<0.20", "pyside6-essentials>=6.8,<6.12"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pyinstaller>=6.11", "ruff>=0.9"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

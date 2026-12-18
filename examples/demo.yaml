@@ -1,0 +1,17 @@
+# Synthetic fixture for offline review only. No real subscription or credentials.
+dns:
+  enable: true
+  listen: 127.0.0.1:7874
+  enhanced-mode: fake-ip
+  nameserver: [223.5.5.5]
+  proxy-server-nameserver:
+    - udp://127.0.0.1:7874
+hosts:
+  edge.example.invalid: relay.example.invalid
+proxies:
+  - { name: 'Traffic: 1 GB', type: trojan, server: edge.example.invalid, port: 443, password: fixture }
+  - { name: Alpha, type: trojan, server: edge.example.invalid, port: 443, password: fixture }
+  - { name: Beta, type: trojan, server: edge.example.invalid, port: 8443, password: fixture }
+rules:
+  - MATCH,DIRECT
+
